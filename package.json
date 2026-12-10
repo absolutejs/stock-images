@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/stock-images",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Provider-neutral stock photo search, selection, attribution and typed failure contracts.",
   "type": "module",
   "license": "Apache-2.0",
@@ -9,9 +9,11 @@
     "url": "git+https://github.com/absolutejs/stock-images.git"
   },
   "files": [
-    "dist",
+    "CHANGELOG.md",
+    "LICENSE",
     "README.md",
-    "LICENSE"
+    "changelog.json",
+    "dist"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -34,18 +36,19 @@
     "test": "bun test tests",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src tests package.json README.md",
-    "check:package": "bun run typecheck && bun run test && bun run build && absolute-manifest verify-package",
+    "check:package": "bun run typecheck && bun run test && bun run build && absolute-manifest verify-package && absolute-changelog check",
     "prepublishOnly": "bun run check:package"
   },
   "dependencies": {
     "@absolutejs/manifest": "^0.10.0",
-    "@sinclair/typebox": "^0.34.0",
+    "typebox": "^1.4.8",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
     "@types/bun": "^1.3.14",
-    "prettier": "^3.9.0"
+    "prettier": "^3.9.0",
+    "@absolutejs/changelog": "^0.9.1"
   },
   "absolutejs": {
     "manifestContract": 2
