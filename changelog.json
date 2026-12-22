@@ -5,6 +5,20 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "New @absolutejs/stock-images/health: stock_images_providers judges each provider by its answers. createProviderHttp records every call: a timeout (distinct from unavailable), rate limiting, a refused key, an answer that doesn't parse; a missing image or bad request counts as working, and a caller cancelling counts as neither. A provider with no API key fails at once. Combined search keeps showing the providers that answer, so a failing one used to be invisible. @absolutejs/health is an optional peer.",
+					"symbols": [
+						"createStockImagesHealthChecks",
+						"createProviderHttp"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.2.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Builds its manifest with typebox 1.x, which @absolutejs/manifest 0.10 requires; with @sinclair/typebox, its settings schema was not recognised as a TypeBox schema",
 					"symbols": [
