@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  recordStockImagesProblem,
+  recordStockImagesSuccess,
+} from "./healthLog.js";
 
 export const searchInputSchema = z
   .object({
@@ -117,14 +121,35 @@ export interface ProviderOptions {
   transport?: (url: URL, init: RequestInit) => Promise<Response>;
   timeoutMs?: number;
 }
+const codeOf = (error: unknown): StockImageErrorCode =>
+  error instanceof StockImageError ? error.code : "unavailable";
+
+/* What each answer says about the provider, for `stock_images_providers`. A
+ * missing image or a bad request is an answer about the request: the
+ * provider worked. */
+const HEALTH_KIND: Record<
+  StockImageErrorCode,
+  "busy" | "credentials" | "down" | "protocol" | "success"
+> = {
+  invalid_input: "success",
+  invalid_response: "protocol",
+  not_found: "success",
+  rate_limited: "busy",
+  unauthorized: "credentials",
+  unavailable: "down",
+};
+
+/** Every call is recorded for `@absolutejs/stock-images/health`. */
 export const createProviderHttp = (
   provider: string,
   origin: string,
   options: ProviderOptions,
   headers: Record<string, string>,
 ) => {
-  if (!options.apiKey.trim())
+  if (!options.apiKey.trim()) {
+    recordStockImagesProblem("provider", provider, "configuration");
     throw new StockImageError(provider, "unauthorized");
+  }
   const timeoutMs = options.timeoutMs ?? 10000;
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 60000)
     throw new StockImageError(provider, "invalid_input");
@@ -161,9 +186,14 @@ export const createProviderHttp = (
       const result = schema.safeParse(await response.json());
       if (!result.success)
         throw new StockImageError(provider, "invalid_response");
+      recordStockImagesSuccess("provider", provider);
       return result.data;
     } catch (error) {
+      // The caller giving up is not the provider failing.
       signal?.throwIfAborted();
+      const kind = deadline.aborted ? "timeout" : HEALTH_KIND[codeOf(error)];
+      if (kind === "success") recordStockImagesSuccess("provider", provider);
+      else recordStockImagesProblem("provider", provider, kind);
       if (error instanceof StockImageError) throw error;
       // Never return provider bodies, request headers or transport error messages (keys may be present).
       throw new StockImageError(provider, "unavailable");

@@ -14,3 +14,26 @@ Preserve the returned attribution and hotlink requirements wherever images are u
 Provider documentation: [Unsplash](https://unsplash.com/documentation), [Pexels](https://www.pexels.com/api/documentation/).
 
 Live credentials are not included. Automated tests use synthetic API-shaped responses, not live-provider acceptance.
+
+## Health
+
+`@absolutejs/stock-images/health` has a check for `@absolutejs/health`.
+Nothing to wire: every provider built on `createProviderHttp` (Pexels,
+Unsplash) records its answers.
+
+```ts
+import { createHealthChecker } from "@absolutejs/health";
+import { createStockImagesHealthChecks } from "@absolutejs/stock-images/health";
+
+const checker = createHealthChecker({
+  checks: createStockImagesHealthChecks(),
+});
+```
+
+`stock_images_providers` judges each provider by itself. It warns on a
+failure, a timeout or rate limiting, and fails after 3 in a row, half of at
+least 5, or at once when a provider has no API key or refuses it. A missing
+image or a bad request is an answer about the request and counts as working;
+a caller cancelling counts as neither. Combined search keeps showing the
+providers that answer, so without this a failing one is invisible. Messages
+name provider ids and outcome kinds only: never a query, image id or key.
