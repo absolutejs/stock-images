@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/stock-images",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Provider-neutral stock photo search, selection, attribution and typed failure contracts.",
   "type": "module",
   "license": "Apache-2.0",
@@ -56,7 +56,11 @@
     "@absolutejs/health": "0.7.0"
   },
   "absolutejs": {
-    "manifestContract": 2
+    "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "evidence": "stock-readiness"
+    }
   },
   "peerDependencies": {
     "@absolutejs/health": ">=0.6.0 <0.8.0"

@@ -21,6 +21,7 @@ const provider = (
     name,
     "https://api.test",
     {
+      synthetic: true,
       apiKey: "key",
       timeoutMs,
       transport: (_url, init) => transport(init.signal as AbortSignal),
@@ -79,7 +80,12 @@ describe("stock_images_providers", () => {
 
   test("a missing or refused key fails at once", async () => {
     expect(() =>
-      createProviderHttp("pexels", "https://api.test", { apiKey: " " }, {}),
+      createProviderHttp(
+        "pexels",
+        "https://api.test",
+        { synthetic: true, apiKey: " " },
+        {},
+      ),
     ).toThrow("unauthorized");
     expect(await check()).toMatchObject({
       message: "A stock image provider failed: it has no API key",

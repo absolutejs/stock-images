@@ -5,6 +5,30 @@
 		{
 			"changes": [
 				{
+					"kind": "breaking",
+					"summary": "Require protected reviewed placement claims, live authorization and verified insertion. Restrict raw clients to explicit fixtures.",
+					"symbols": [
+						"createStockImages",
+						"stockImageSchema",
+						"createProviderHttp",
+						"StockImageProvider",
+						"ProviderOptions",
+						"parseImageId",
+						"httpsUrl",
+						"manifest"
+					],
+					"migration": {
+						"manual": true,
+						"instruction": "Use managedStockImages with one shared 0.3 installation, a protected ledger, verified host callbacks and single-attempt transport. Review legacy placements offline before enabling writes. See README."
+					}
+				}
+			],
+			"date": "2026-12-24",
+			"version": "0.3.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "New @absolutejs/stock-images/health: stock_images_providers judges each provider by its answers. createProviderHttp records every call: a timeout (distinct from unavailable), rate limiting, a refused key, an answer that doesn't parse; a missing image or bad request counts as working, and a caller cancelling counts as neither. A provider with no API key fails at once. Combined search keeps showing the providers that answer, so a failing one used to be invisible. @absolutejs/health is an optional peer.",
 					"symbols": [
