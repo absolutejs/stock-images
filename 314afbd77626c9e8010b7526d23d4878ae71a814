@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/stock-images@0.3.0 commit 314afbd77626c9e8010b7526d23d4878ae71a814 tree e63484fa5a5ffbb11e27ea9e81e0b462cd154050 signed build 5f370b9e236c9a520b6acd5512200bc7a39661e9\nnpm integrity sha512-0FWXngbIS5nc0wsgyyZITHhzgyCsYZ9vg/qKIcN8nsD44X1KxPYdaUO0xZKbuDFYojQxdn2Dcx+MQNQDEjDPoQ==\na2d42cac484f086b1ade92b75229d7b4dbe8d265a6c59500129bbd8c1983cfee  stock-images.tgz\n2eac77142273e54021601817d1f9c8ea965ef10bea7b620af6974b15628eac4a  proof.json\n79f598a0935c910c2bc1a662ee436412cdcbc394c5452375498ff5b51afd5f10  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nstock-images.tgz UeOx7TVcXXqj8HMmeXPEaQ3pqTyz3M6LwdIo9ElDA1620wez9BEW5dZ/mZUNi0KNx51zjiGipprLgBaVHnAcAw==\n",
+  "signature": "OgT3aOwU/zdrMA770RQ2Z7eWV0fC7vEpx43OGLIKXBXCUUHHAiXPYSklQJR0MPE4UnIVQHAfmzcjdXFuM4DGCg=="
+}
