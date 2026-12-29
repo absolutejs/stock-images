@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/stock-images",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Provider-neutral stock photo search, selection, attribution and typed failure contracts.",
   "type": "module",
   "license": "Apache-2.0",
@@ -13,7 +13,8 @@
     "LICENSE",
     "README.md",
     "changelog.json",
-    "dist"
+    "dist",
+    "diagnostics.mjs"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -30,7 +31,8 @@
       "types": "./dist/manifest.d.ts",
       "import": "./dist/manifest.js"
     },
-    "./manifest.json": "./dist/manifest.json"
+    "./manifest.json": "./dist/manifest.json",
+    "./diagnostics": "./diagnostics.mjs"
   },
   "publishConfig": {
     "access": "public"
@@ -60,7 +62,9 @@
     "doctorWiring": {
       "contract": 1,
       "evidence": "stock-readiness"
-    }
+    },
+    "doctorContract": 1,
+    "doctorHostChecks": true
   },
   "peerDependencies": {
     "@absolutejs/health": ">=0.6.0 <0.8.0"
